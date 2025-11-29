@@ -1,5 +1,5 @@
 import './panel.css'
-import { Mode } from '../../types'
+import type { Mode } from '../../types'
 
 interface Props {
   value: Mode

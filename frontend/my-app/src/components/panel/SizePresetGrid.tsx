@@ -1,5 +1,5 @@
 import './panel.css'
-import { SizePreset } from '../../types'
+import type { SizePreset } from '../../types'
 
 const presets: { value: SizePreset; label: string; ratio: string }[] = [
   { value: '2048x2048', label: '2048 x 2048', ratio: '1:1' },

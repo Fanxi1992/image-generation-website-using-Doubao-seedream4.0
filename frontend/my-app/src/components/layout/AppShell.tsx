@@ -6,7 +6,7 @@ import ImageUploader from '../panel/ImageUploader'
 import SizePresetGrid from '../panel/SizePresetGrid'
 import OptionsBar from '../panel/OptionsBar'
 import { useMemo, useState } from 'react'
-import { Mode, SizePreset } from '../../types'
+import type { Mode, SizePreset } from '../../types'
 
 const links = [
   { label: 'Docs', href: '#' },
