@@ -9,10 +9,11 @@ import { useMemo, useState } from 'react'
 import type { Mode, SizePreset, SeedreamImage, SeedreamRequestPayload } from '../../types'
 import { generateSeedream } from '../../api/seedream'
 
-const links = [
-  { label: '文档', href: '#' },
-  { label: '接口状态', href: '#' },
-  { label: '主题', href: '#' },
+type LinkKey = 'docs' | 'status' | 'theme'
+
+const links: { label: string; key: LinkKey }[] = [
+  { label: '文档', key: 'docs' },
+  { label: '主题', key: 'theme' },
 ]
 
 function AppShell() {
@@ -26,6 +27,12 @@ function AppShell() {
   const [error, setError] = useState('')
   const [results, setResults] = useState<SeedreamImage[]>([])
 
+  const [showDocs, setShowDocs] = useState(false)
+  const [showStatus, setShowStatus] = useState(false)
+  const [showTheme, setShowTheme] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>('light')
+  const [health, setHealth] = useState<{ ok: boolean; message: string }>({ ok: true, message: '未检测' })
+
   const maxTotalError = useMemo(() => {
     const total = images.length + (mode === 'storyboard' ? maxImages : 1)
     if (mode === 'storyboard' && total > 15) {
@@ -33,6 +40,18 @@ function AppShell() {
     }
     return ''
   }, [images.length, maxImages, mode])
+
+  const checkHealth = async () => {
+    try {
+      const res = await fetch('/health')
+      if (!res.ok) throw new Error('健康检查失败')
+      const data = await res.json()
+      setHealth({ ok: true, message: data.status || 'ok' })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '连接失败'
+      setHealth({ ok: false, message: msg })
+    }
+  }
 
   const handleGenerate = async () => {
     if (!prompt.trim()) {
@@ -85,15 +104,26 @@ function AppShell() {
         <div className="brand">
           <div className="brand-mark">SD</div>
           <div>
-          <div className="brand-name">Seedream4.0 Studio</div>
-          <div className="brand-sub">文生图 / 图生图 · 组图生成</div>
+            <div className="brand-name">Seedream4.0 Studio</div>
+            <div className="brand-sub">文生图 / 图生图 · 组图生成</div>
           </div>
         </div>
         <nav className="nav">
           {links.map((link) => (
-            <a key={link.label} href={link.href} className="nav-link">
+            <button
+              key={link.key}
+              className="nav-link"
+              onClick={() => {
+                if (link.key === 'docs') setShowDocs(true)
+                if (link.key === 'status') {
+                  setShowStatus((s) => !s)
+                  checkHealth()
+                }
+                if (link.key === 'theme') setShowTheme((s) => !s)
+              }}
+            >
               {link.label}
-            </a>
+            </button>
           ))}
           <div className="badge">beta</div>
         </nav>
@@ -103,14 +133,18 @@ function AppShell() {
         <section className="panel">
           <div className="panel-title">控制面板</div>
           <p className="panel-desc">
-            配置提示词、上传参考图，选择尺寸，单图或组图模式。
+            配置提示词、上传参考图（自动转 data:image/jpeg/png），选择尺寸，单图或组图模式。
           </p>
           <ModeToggle value={mode} onChange={setMode} maxImages={maxImages} onMaxImagesChange={setMaxImages} />
           <PromptInput value={prompt} onChange={setPrompt} />
           <ImageUploader images={images} onChange={setImages} error={maxTotalError} />
           <SizePresetGrid value={size} onChange={setSize} />
           <OptionsBar optimizeMode={optimizeMode} onOptimizeChange={setOptimizeMode} />
-          {error && <div className="error" style={{ marginTop: 6 }}>{error}</div>}
+          {error && (
+            <div className="error" style={{ marginTop: 6 }}>
+              {error}
+            </div>
+          )}
           <button className="cta" disabled={!prompt || !!maxTotalError || loading} onClick={handleGenerate}>
             {loading ? '生成中...' : '生成'}
           </button>
@@ -172,6 +206,102 @@ function AppShell() {
           )}
         </section>
       </main>
+
+      {showDocs && (
+        <div className="drawer-backdrop" onClick={() => setShowDocs(false)}>
+          <div className="drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="drawer-head">
+              <div>
+                <div className="label">文档</div>
+                <div className="muted tiny">快速了解参数与调用方式</div>
+              </div>
+              <button className="close-btn" onClick={() => setShowDocs(false)}>
+                ×
+              </button>
+            </div>
+            <div className="drawer-body">
+              <div className="doc-card">
+                <div className="doc-title">快速开始</div>
+                <ol>
+                  <li>填写提示词（必填）</li>
+                  <li>可选上传 jpg/png 参考图，自动转 data:image/jpeg/png</li>
+                  <li>选择尺寸预设与模式（单图/组图）</li>
+                  <li>点击“生成”获取 URL 结果（水印默认关闭）</li>
+                </ol>
+              </div>
+              <div className="doc-card">
+                <div className="doc-title">关键参数</div>
+                <ul>
+                  <li>模型：doubao-seedream-4-0-250828</li>
+                  <li>尺寸：2048x2048 / 2304x1728 / 1728x2304 / 2560x1440 / 1440x2560 / 2496x1664 / 1664x2496 / 3024x1296</li>
+                  <li>模式：单图（disabled）或组图（auto + max_images ≤15-参考图数）</li>
+                  <li>优化模式：standard / fast</li>
+                  <li>返回：图片 URL（24h 有效），watermark=False</li>
+                </ul>
+              </div>
+              <div className="doc-card">
+                <div className="doc-title">接口示例</div>
+                <pre className="code">
+{`POST /api/v1/seedream/generate
+{
+  "prompt": "...",
+  "images": ["data:image/jpeg;base64,..."],
+  "size": "2048x2048",
+  "sequential_image_generation": "auto",
+  "max_images": 4,
+  "optimize_prompt_mode": "standard"
+}`}
+                </pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showStatus && (
+        <div className="popover" onMouseLeave={() => setShowStatus(false)}>
+          <div className="popover-row">
+            <span>后端</span>
+            <span className={health.ok ? 'status-ok' : 'status-bad'}>
+              {health.ok ? '🟢 可用' : '🔴 不可用'} {health.message}
+            </span>
+          </div>
+          <div className="popover-row">
+            <span>模型</span>
+            <span className={results.length > 0 ? 'status-ok' : 'status-muted'}>
+              {results.length > 0 ? '🟢 最近生成成功' : 'ℹ️ 尚未生成'}
+            </span>
+          </div>
+          <div className="popover-row">
+            <span>代理</span>
+            <span className="status-muted">前端 5173 → 后端 8000</span>
+          </div>
+          <button className="mini-btn" onClick={checkHealth}>
+            重新检测
+          </button>
+        </div>
+      )}
+
+      {showTheme && (
+        <div className="popover" onMouseLeave={() => setShowTheme(false)}>
+          <div className="popover-row">
+            <span>浅色</span>
+            <button
+              className="mini-btn"
+              onClick={() => {
+                setTheme('light')
+                setShowTheme(false)
+              }}
+            >
+              使用
+            </button>
+          </div>
+          <div className="popover-row">
+            <span>深色</span>
+            <span className="status-muted">即将上线</span>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
