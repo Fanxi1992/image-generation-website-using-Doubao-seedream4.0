@@ -1,0 +1,23 @@
+import os
+from volcenginesdkarkruntime import Ark
+import dotenv
+dotenv.load_dotenv()
+
+
+
+client = Ark(
+    # The base URL for model invocation
+    base_url="https://ark.cn-beijing.volces.com/api/v3", 
+    # Get API Key：https://console.volcengine.com/ark/region:ark+cn-beijing/apikey
+    api_key=os.getenv('ARK_API_KEY'), 
+)
+
+completion = client.chat.completions.create(
+    # Replace with Model ID
+    model = "doubao-seed-1-6-251015",
+    messages = [
+        {"role": "user", "content": "请将下面内容进行结构化处理：火山方舟是火山引擎推出的大模型服务平台，提供模型训练、推理、评测、精调等全方位功能与服务，并重点支撑大模型生态。 火山方舟通过稳定可靠的安全互信方案，保障模型提供方的模型安全与模型使用者的信息安全，加速大模型能力渗透到千行百业，助力模型提供方和使用者实现商业新增长。"},
+    ],
+)
+
+print(completion.choices[0].message.content)
