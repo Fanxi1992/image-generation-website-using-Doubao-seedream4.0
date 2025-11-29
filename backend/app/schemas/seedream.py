@@ -1,6 +1,6 @@
 from typing import List, Literal, Optional
 
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 # Recommended size presets for front-end selection.
 SIZE_PRESETS = {
@@ -16,6 +16,7 @@ SIZE_PRESETS = {
 
 
 class SeedreamGenerateRequest(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
     prompt: str = Field(..., min_length=1, description="Text prompt to drive generation")
     images: Optional[List[str]] = Field(
         default=None,
@@ -48,7 +49,7 @@ class SeedreamGenerateRequest(BaseModel):
         "standard", description="Prompt optimization mode; 'fast' trades quality for speed"
     )
 
-    @validator("images")
+    @field_validator("images")
     def validate_images(cls, value: Optional[List[str]]) -> Optional[List[str]]:
         if value is None:
             return value
@@ -65,7 +66,7 @@ class SeedreamGenerateRequest(BaseModel):
                 raise ValueError("Image must be a data URI or an http(s) URL")
         return value
 
-    @validator("max_images")
+    @field_validator("max_images")
     def validate_max_images(cls, value, values):
         images = values.get("images") or []
         if value is None:
@@ -82,4 +83,3 @@ class GeneratedImage(BaseModel):
 
 class SeedreamGenerateResponse(BaseModel):
     data: List[GeneratedImage]
-
