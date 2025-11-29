@@ -1,6 +1,7 @@
 from typing import List, Literal, Optional
 
 from pydantic import BaseModel, Field, ConfigDict, field_validator
+from pydantic import ValidationInfo
 
 # Recommended size presets for front-end selection.
 SIZE_PRESETS = {
@@ -67,8 +68,8 @@ class SeedreamGenerateRequest(BaseModel):
         return value
 
     @field_validator("max_images")
-    def validate_max_images(cls, value, values):
-        images = values.get("images") or []
+    def validate_max_images(cls, value, info: ValidationInfo):
+        images = (info.data or {}).get("images") or []
         if value is None:
             return value
         if len(images) + value > 15:
