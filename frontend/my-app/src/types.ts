@@ -18,3 +18,12 @@ export interface SeedreamRequestPayload {
   max_images?: number
   optimize_prompt_mode: 'standard' | 'fast'
 }
+
+export interface SeedreamImage {
+  url: string
+  size?: string | null
+}
+
+export interface SeedreamResponse {
+  data: SeedreamImage[]
+}

@@ -6,7 +6,8 @@ import ImageUploader from '../panel/ImageUploader'
 import SizePresetGrid from '../panel/SizePresetGrid'
 import OptionsBar from '../panel/OptionsBar'
 import { useMemo, useState } from 'react'
-import type { Mode, SizePreset } from '../../types'
+import type { Mode, SizePreset, SeedreamImage, SeedreamRequestPayload } from '../../types'
+import { generateSeedream } from '../../api/seedream'
 
 const links = [
   { label: '文档', href: '#' },
@@ -21,6 +22,9 @@ function AppShell() {
   const [size, setSize] = useState<SizePreset>('2048x2048')
   const [maxImages, setMaxImages] = useState(4)
   const [optimizeMode, setOptimizeMode] = useState<'standard' | 'fast'>('standard')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [results, setResults] = useState<SeedreamImage[]>([])
 
   const maxTotalError = useMemo(() => {
     const total = images.length + (mode === 'storyboard' ? maxImages : 1)
@@ -29,6 +33,40 @@ function AppShell() {
     }
     return ''
   }, [images.length, maxImages, mode])
+
+  const handleGenerate = async () => {
+    if (!prompt.trim()) {
+      setError('提示词不能为空')
+      return
+    }
+    if (maxTotalError) {
+      setError(maxTotalError)
+      return
+    }
+    setError('')
+    setLoading(true)
+
+    const payload: SeedreamRequestPayload = {
+      prompt: prompt.trim(),
+      images: images.length > 0 ? images : undefined,
+      size,
+      sequential_image_generation: mode === 'storyboard' ? 'auto' : 'disabled',
+      max_images: mode === 'storyboard' ? maxImages : undefined,
+      optimize_prompt_mode: optimizeMode,
+    }
+
+    try {
+      const res = await generateSeedream(payload)
+      setResults(res.data || [])
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '生成失败，请稍后重试'
+      setError(msg)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const firstImage = results[0]
 
   return (
     <div className="app-shell">
@@ -61,8 +99,9 @@ function AppShell() {
           <ImageUploader images={images} onChange={setImages} error={maxTotalError} />
           <SizePresetGrid value={size} onChange={setSize} />
           <OptionsBar optimizeMode={optimizeMode} onOptimizeChange={setOptimizeMode} />
-          <button className="cta" disabled={!prompt || !!maxTotalError}>
-            生成（下一步接入 API）
+          {error && <div className="error" style={{ marginTop: 6 }}>{error}</div>}
+          <button className="cta" disabled={!prompt || !!maxTotalError || loading} onClick={handleGenerate}>
+            {loading ? '生成中...' : '生成'}
           </button>
         </section>
 
@@ -78,11 +117,48 @@ function AppShell() {
             <div className="pill">模型：doubao-seedream-4-0-250828</div>
           </div>
           <div className="preview-card">
-            <div className="preview-blank">生成图预览区</div>
+            {firstImage ? (
+              <img src={firstImage.url} alt="preview" className="preview-img" />
+            ) : (
+              <div className="preview-blank">生成图预览区</div>
+            )}
           </div>
-          <div className="grid-placeholder">
-            生成完成后，图像列表会显示在这里。
-          </div>
+          {results.length === 0 ? (
+            <div className="grid-placeholder">生成完成后，图像列表会显示在这里。</div>
+          ) : (
+            <div className="grid-list">
+              {results.map((img, idx) => (
+                <div className="grid-card" key={idx}>
+                  <div className="grid-img-wrap">
+                    <img src={img.url} alt={`seedream-${idx}`} />
+                  </div>
+                  <div className="grid-meta">
+                    <div className="grid-meta-line">
+                      <span>尺寸</span>
+                      <span>{img.size || '未知'}</span>
+                    </div>
+                    <div className="grid-actions">
+                      <button onClick={() => window.open(img.url, '_blank')}>打开</button>
+                      <button
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(img.url)
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                      >
+                        复制链接
+                      </button>
+                      <a href={img.url} download target="_blank" rel="noreferrer">
+                        下载
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       </main>
     </div>
