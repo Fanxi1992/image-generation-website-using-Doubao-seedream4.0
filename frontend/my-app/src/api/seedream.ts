@@ -1,6 +1,14 @@
 import type { SeedreamRequestPayload, SeedreamResponse } from '../types'
 
 export async function generateSeedream(payload: SeedreamRequestPayload): Promise<SeedreamResponse> {
+  console.log('[seedream] fetch start', {
+    promptLength: payload.prompt.length,
+    imagesCount: payload.images?.length || 0,
+    size: payload.size,
+    mode: payload.sequential_image_generation,
+    maxImages: payload.max_images,
+    optimize: payload.optimize_prompt_mode,
+  })
   const res = await fetch('/api/v1/seedream/generate', {
     method: 'POST',
     headers: {

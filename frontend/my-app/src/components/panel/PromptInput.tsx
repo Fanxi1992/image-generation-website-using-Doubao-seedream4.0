@@ -17,7 +17,7 @@ export default function PromptInput({ value, onChange }: Props) {
       </div>
       <textarea
         className="prompt"
-        placeholder="示例：生成3张女孩和奶牛玩偶在游乐园坐过山车的图片，涵盖早晨/中午/晚上，赛博朋克风格…"
+        placeholder="示例：生成一张中国农民工在工地辛苦打拼的图片…"
         value={value}
         maxLength={maxChars}
         onChange={(e) => onChange(e.target.value)}

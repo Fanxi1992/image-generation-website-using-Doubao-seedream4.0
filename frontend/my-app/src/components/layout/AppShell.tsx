@@ -55,11 +55,22 @@ function AppShell() {
       optimize_prompt_mode: optimizeMode,
     }
 
+    console.log('[seedream] request payload meta', {
+      promptLength: payload.prompt.length,
+      imagesCount: payload.images?.length || 0,
+      size: payload.size,
+      mode: payload.sequential_image_generation,
+      maxImages: payload.max_images,
+      optimize: payload.optimize_prompt_mode,
+    })
+
     try {
       const res = await generateSeedream(payload)
+      console.log('[seedream] response', res)
       setResults(res.data || [])
     } catch (err) {
       const msg = err instanceof Error ? err.message : '生成失败，请稍后重试'
+      console.error('[seedream] error', err)
       setError(msg)
     } finally {
       setLoading(false)

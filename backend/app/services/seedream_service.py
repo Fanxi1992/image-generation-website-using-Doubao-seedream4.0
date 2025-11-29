@@ -74,5 +74,8 @@ class SeedreamService:
                 detail="Seedream generation request failed",
             ) from exc
 
+        print(
+            "[seedream][service] completed",
+            {"count": len(response.data or []), "size": req.size, "mode": sequential_mode},
+        )
         return [{"url": img.url, "size": getattr(img, "size", None)} for img in response.data]
-

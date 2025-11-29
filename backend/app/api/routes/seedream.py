@@ -15,7 +15,17 @@ def generate_images(payload: SeedreamGenerateRequest):
     - Uses recommended fixed size presets for deterministic output.
     - Group (storyboard) mode via sequential_image_generation='auto'; otherwise single image.
     """
+    print(
+        "[seedream][route] incoming",
+        {
+            "prompt_len": len(payload.prompt),
+            "images": len(payload.images or []),
+            "size": payload.size,
+            "mode": payload.sequential_image_generation,
+            "max_images": payload.max_images,
+            "optimize": payload.optimize_prompt_mode,
+        },
+    )
     service = SeedreamService()
     data = service.generate(payload)
     return SeedreamGenerateResponse(data=data)
-
