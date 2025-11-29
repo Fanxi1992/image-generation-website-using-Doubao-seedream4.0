@@ -9,9 +9,9 @@ import { useMemo, useState } from 'react'
 import type { Mode, SizePreset } from '../../types'
 
 const links = [
-  { label: 'Docs', href: '#' },
-  { label: 'API Status', href: '#' },
-  { label: 'Theme', href: '#' },
+  { label: '文档', href: '#' },
+  { label: '接口状态', href: '#' },
+  { label: '主题', href: '#' },
 ]
 
 function AppShell() {
@@ -36,8 +36,8 @@ function AppShell() {
         <div className="brand">
           <div className="brand-mark">SD</div>
           <div>
-            <div className="brand-name">Seedream Studio</div>
-            <div className="brand-sub">Text / Image to Image · Storyboard</div>
+          <div className="brand-name">Seedream Studio</div>
+          <div className="brand-sub">文生图 / 图生图 · 组图生成</div>
           </div>
         </div>
         <nav className="nav">
@@ -52,7 +52,7 @@ function AppShell() {
 
       <main className="app-main">
         <section className="panel">
-          <div className="panel-title">Control Panel</div>
+          <div className="panel-title">控制面板</div>
           <p className="panel-desc">
             配置提示词、上传参考图（自动转 data:image/jpeg/png），选择尺寸，单图或组图模式。
           </p>
@@ -62,7 +62,7 @@ function AppShell() {
           <SizePresetGrid value={size} onChange={setSize} />
           <OptionsBar optimizeMode={optimizeMode} onOptimizeChange={setOptimizeMode} />
           <button className="cta" disabled={!prompt || !!maxTotalError}>
-            Generate (API wiring next)
+            生成（下一步接入 API）
           </button>
         </section>
 

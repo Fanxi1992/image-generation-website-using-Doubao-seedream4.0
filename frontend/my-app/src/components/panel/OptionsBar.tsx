@@ -19,13 +19,13 @@ export default function OptionsBar({ optimizeMode, onOptimizeChange }: Props) {
           className={optimizeMode === 'standard' ? 'seg-btn active' : 'seg-btn'}
           onClick={() => onOptimizeChange('standard')}
         >
-          Standard
+          标准
         </button>
         <button
           className={optimizeMode === 'fast' ? 'seg-btn active' : 'seg-btn'}
           onClick={() => onOptimizeChange('fast')}
         >
-          Fast
+          快速
         </button>
       </div>
       <div className="muted tiny">Watermark: off (fixed)</div>

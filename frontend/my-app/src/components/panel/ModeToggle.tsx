@@ -13,8 +13,8 @@ export default function ModeToggle({ value, onChange, maxImages, onMaxImagesChan
     <div className="block">
       <div className="block-head">
         <div>
-          <div className="label">Mode</div>
-          <div className="muted">Single image or storyboard (multi-image)</div>
+          <div className="label">模式</div>
+          <div className="muted">单图生成或组图（多图）生成</div>
         </div>
       </div>
       <div className="segmented">
@@ -22,20 +22,20 @@ export default function ModeToggle({ value, onChange, maxImages, onMaxImagesChan
           className={value === 'single' ? 'seg-btn active' : 'seg-btn'}
           onClick={() => onChange('single')}
         >
-          Single Image
+          单图
         </button>
         <button
           className={value === 'storyboard' ? 'seg-btn active' : 'seg-btn'}
           onClick={() => onChange('storyboard')}
         >
-          Storyboard
+          组图
         </button>
       </div>
       {value === 'storyboard' && (
         <div className="slider-row">
           <div>
-            <div className="label">Max images</div>
-            <div className="muted">1 - 15 (reference + generated ≤ 15)</div>
+            <div className="label">生成张数上限</div>
+            <div className="muted">1 - 15（参考图数量 + 生成张数 ≤ 15）</div>
           </div>
           <div className="slider-control">
             <input
