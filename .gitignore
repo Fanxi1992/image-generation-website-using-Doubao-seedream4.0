@@ -51,6 +51,7 @@ tsconfig.tsbuildinfo
 /env
 /bin
 /Scripts
+backend/venv
 
 # 编译和运行时文件
 __pycache__/
