@@ -230,13 +230,28 @@ function AppShell() {
                 </ol>
               </div>
               <div className="doc-card">
+                <div className="doc-title">模型与能力</div>
+                <ul>
+                  <li>模型：doubao-seedream-4-0-250828（文生图 / 图生图 / 组图）</li>
+                  <li>支持文本、单图、多图输入；组图需 sequential_image_generation=auto</li>
+                  <li>不支持：seed（无效）、guidance_scale（会报错）</li>
+                </ul>
+              </div>
+              <div className="doc-card">
+                <div className="doc-title">输入限制</div>
+                <ul>
+                  <li>格式：jpeg / png；大小 ≤10MB；像素 ≤6000×6000；宽高比约 1/3~3</li>
+                  <li>参考图：最多 10 张；组图规则：参考图数量 + 生成张数 ≤ 15</li>
+                  <li>data URI 格式：data:image/jpeg;base64,... 或 data:image/png;base64,...</li>
+                </ul>
+              </div>
+              <div className="doc-card">
                 <div className="doc-title">关键参数</div>
                 <ul>
                   <li>模型：doubao-seedream-4-0-250828</li>
                   <li>尺寸：2048x2048 / 2304x1728 / 1728x2304 / 2560x1440 / 1440x2560 / 2496x1664 / 1664x2496 / 3024x1296</li>
-                  <li>模式：单图（disabled）或组图（auto + max_images ≤15-参考图数）</li>
-                  <li>优化模式：standard / fast</li>
-                  <li>返回：图片 URL（24h 有效），watermark=False</li>
+                  <li>模式：单图（disabled）/ 组图（auto + max_images，需满足≤15 条件）</li>
+                  <li>优化模式：standard / fast；watermark：固定 False；response_format：url（24h 有效）</li>
                 </ul>
               </div>
               <div className="doc-card">
