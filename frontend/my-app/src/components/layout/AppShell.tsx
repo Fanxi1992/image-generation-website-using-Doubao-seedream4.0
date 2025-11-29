@@ -69,19 +69,19 @@ function AppShell() {
         <section className="canvas">
           <div className="canvas-top">
             <div>
-              <div className="eyebrow">Latest Output</div>
-              <h1 className="hero-title">Preview your Seedream generations</h1>
+              <div className="eyebrow">最新输出</div>
+              <h1 className="hero-title">预览你的 Seedream 生成结果</h1>
               <p className="hero-sub">
-                High-fidelity outputs with curated aspect presets. Watermark off, URL responses ready for download.
+                高品质输出，精选比例预设，水印关闭，返回 URL 便于下载展示。
               </p>
             </div>
-            <div className="pill">Model: doubao-seedream-4-0-250828</div>
+            <div className="pill">模型：doubao-seedream-4-0-250828</div>
           </div>
           <div className="preview-card">
-            <div className="preview-blank">Image preview area</div>
+            <div className="preview-blank">生成图预览区</div>
           </div>
           <div className="grid-placeholder">
-            Gallery grid will appear here after generation.
+            生成完成后，图像列表会显示在这里。
           </div>
         </section>
       </main>
