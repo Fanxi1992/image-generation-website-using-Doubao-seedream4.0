@@ -11,6 +11,10 @@ class Settings(BaseSettings):
 
     database_url: str = Field("sqlite:///./app.db", env="DATABASE_URL")
 
+    ark_api_key: str | None = Field(None, env="ARK_API_KEY")
+    ark_base_url: str = Field("https://ark.cn-beijing.volces.com/api/v3", env="ARK_BASE_URL")
+    ark_model_id: str = Field("doubao-seedream-4-0-250828", env="ARK_MODEL_ID")
+
     enable_scheduler: bool = Field(False, env="ENABLE_SCHEDULER")
     enable_redis: bool = Field(False, env="ENABLE_REDIS")
     redis_host: str = Field("localhost", env="REDIS_HOST")

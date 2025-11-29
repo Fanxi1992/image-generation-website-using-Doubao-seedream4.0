@@ -41,7 +41,6 @@ try:
         sequential_image_generation_options=SequentialImageGenerationOptions(max_images=3),
         response_format="url",
         watermark=False,
-        guidance_scale=7.0,
     )
 
     for image in imagesResponse.data:
