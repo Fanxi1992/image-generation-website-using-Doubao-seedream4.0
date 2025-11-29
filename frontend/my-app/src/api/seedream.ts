@@ -1,5 +1,7 @@
 import type { SeedreamRequestPayload, SeedreamResponse } from '../types'
 
+const API_BASE = import.meta.env.VITE_API_BASE || ''
+
 export async function generateSeedream(payload: SeedreamRequestPayload): Promise<SeedreamResponse> {
   console.log('[seedream] fetch start', {
     promptLength: payload.prompt.length,
@@ -9,7 +11,7 @@ export async function generateSeedream(payload: SeedreamRequestPayload): Promise
     maxImages: payload.max_images,
     optimize: payload.optimize_prompt_mode,
   })
-  const res = await fetch('/api/v1/seedream/generate', {
+  const res = await fetch(`${API_BASE}/api/v1/seedream/generate`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
