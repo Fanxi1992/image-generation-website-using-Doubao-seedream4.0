@@ -85,7 +85,7 @@ function AppShell() {
         <div className="brand">
           <div className="brand-mark">SD</div>
           <div>
-          <div className="brand-name">Seedream Studio</div>
+          <div className="brand-name">Seedream4.0 Studio</div>
           <div className="brand-sub">文生图 / 图生图 · 组图生成</div>
           </div>
         </div>
@@ -103,7 +103,7 @@ function AppShell() {
         <section className="panel">
           <div className="panel-title">控制面板</div>
           <p className="panel-desc">
-            配置提示词、上传参考图（自动转 data:image/jpeg/png），选择尺寸，单图或组图模式。
+            配置提示词、上传参考图，选择尺寸，单图或组图模式。
           </p>
           <ModeToggle value={mode} onChange={setMode} maxImages={maxImages} onMaxImagesChange={setMaxImages} />
           <PromptInput value={prompt} onChange={setPrompt} />
@@ -120,7 +120,7 @@ function AppShell() {
           <div className="canvas-top">
             <div>
               <div className="eyebrow">最新输出</div>
-              <h1 className="hero-title">预览你的 Seedream 生成结果</h1>
+              <h1 className="hero-title">预览你的 Seedream4.0 生成结果</h1>
               <p className="hero-sub">
                 高品质输出，精选比例预设，水印关闭，返回 URL 便于下载展示。
               </p>

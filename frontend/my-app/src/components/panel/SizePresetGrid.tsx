@@ -23,7 +23,7 @@ export default function SizePresetGrid({ value, onChange }: Props) {
       <div className="block-head">
         <div>
           <div className="label">尺寸预设</div>
-          <div className="muted">推荐分辨率，匹配后端固定枚举</div>
+          <div className="muted">推荐分辨率选择</div>
         </div>
       </div>
       <div className="preset-grid">

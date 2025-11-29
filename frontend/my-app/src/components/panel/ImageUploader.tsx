@@ -48,7 +48,7 @@ export default function ImageUploader({ images, onChange, error }: Props) {
       <div className="block-head">
         <div>
           <div className="label">参考图（最多10张，可空）</div>
-          <div className="muted">jpg/png，自动转 data:image/jpeg 或 png，合计 ≤10 张</div>
+          <div className="muted">jpg/png，合计 ≤10 张</div>
         </div>
         <div className="pill-link" onClick={() => inputRef.current?.click()}>
           上传
